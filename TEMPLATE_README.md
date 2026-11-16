@@ -1,8 +1,12 @@
 # Deploy and Host Tindra on Railway
 
+> Unpublished candidate documentation only. **DEFER:** the upstream PostgreSQL
+> shared-memory requirement is unresolved on Railway; no runtime validation claim.
+> See [migration and blockers](MIGRATION.md). Do not publish this draft.
+
 ## About Hosting Tindra
 
-Tindra is a self-hosted error tracking, performance monitoring, profiling, uptime monitoring, and cron monitoring platform with full Sentry SDK compatibility. This template deploys the stable release `1.1.3` as a single Go binary backed by PostgreSQL 18, with persistent volumes for the database and uploaded source maps.
+Tindra is a self-hosted error tracking, performance monitoring, profiling, uptime monitoring, and cron monitoring platform with full Sentry SDK compatibility. This template deploys the candidate stable release `1.6.0` as a single Go binary backed by PostgreSQL 18, with persistent volumes for the database and uploaded source maps.
 
 ## Common Use Cases
 
@@ -17,7 +21,7 @@ Tindra is a self-hosted error tracking, performance monitoring, profiling, uptim
 
 ### Deployment Dependencies
 
-The template creates three Railway resources: the public `tindra` service, a PostgreSQL `18-alpine` service, and a one-shot `tindra-setup` service that creates the first administrator. Tindra owns a persistent volume at `/data` for source maps; Postgres owns a persistent data volume. There is no Redis, no queue, and no separate worker — all background jobs run inside the Tindra process.
+The template creates three Railway resources: the public `tindra` service, a PostgreSQL `18.6-alpine` (unchanged exact published digest) service, and a one-shot `tindra-setup` service that creates the first administrator. Tindra owns a persistent volume at `/data` for source maps; Postgres owns a persistent data volume. There is no Redis, no queue, and no separate worker — all background jobs run inside the Tindra process.
 
 ### Implementation Details
 
@@ -31,7 +35,7 @@ Do not change cross-service references independently — `DATABASE_URL` is wired
 
 ### Why Deploy Tindra on Railway?
 
-Railway provides the public HTTPS endpoint your Sentry SDKs and cron check-ins need, private networking for the database, durable volumes for source maps, and one-click redeploys — all for a two-service stack that starts in seconds and needs no orchestrator.
+Railway provides the public HTTPS endpoint your Sentry SDKs and cron check-ins need, private networking for the database, durable volumes for source maps, and one-click redeploys — for a small stack. Startup, upgrade, and resource suitability remain unvalidated.
 
 ## Limitations
 

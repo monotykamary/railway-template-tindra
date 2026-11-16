@@ -1,5 +1,9 @@
 # Tindra on Railway
 
+> **Unpublished 1.6.0 candidate — DEFER.** PostgreSQL shared-memory compatibility
+> and all runtime gates remain unproved. See [MIGRATION.md](MIGRATION.md).
+> The deploy button targets the existing published template, not this branch.
+
 A pinned Railway deployment for [Tindra](https://github.com/blendbyte/tindra), the self-hosted error tracking, performance monitoring, uptime monitoring, and cron monitoring platform that is compatible with every Sentry SDK.
 
 One Go binary, one PostgreSQL database. Point your existing Sentry SDK DSN at Tindra and nothing else changes.
@@ -8,8 +12,8 @@ One Go binary, one PostgreSQL database. Point your existing Sentry SDK DSN at Ti
 
 ## What this deploys
 
-- Tindra `1.1.3` (pinned: [release v1.1.3](https://github.com/blendbyte/tindra/releases/tag/v1.1.3), image `ghcr.io/blendbyte/tindra:1.1.3`, digest `sha256:478187c3ae8ed3688de6cf27258e7fa0831920f9017ea859aaf0b70a2bc30ebe`)
-- PostgreSQL `18-alpine` with a persistent data volume
+- Candidate Tindra `1.6.0` (pinned: [release v1.6.0](https://github.com/blendbyte/tindra/releases/tag/v1.6.0), image `ghcr.io/blendbyte/tindra:1.6.0`, digest `sha256:9a8baa3fd6d93ebf6b46361b96261d1910e8d1687f987f487c53da9ec1d8f8c2`)
+- Unchanged PostgreSQL `18.6-alpine` with a persistent volume; exact published digest in `versions.env`
 - A `tindra-setup` one-shot service that creates the first administrator
 - A Railway volume on the Tindra service for uploaded source maps (`/data`)
 
@@ -45,5 +49,5 @@ See [`versions.env`](versions.env). Every image is pinned by version and immutab
 
 - Source: https://github.com/blendbyte/tindra
 - Docs: https://tindra.sh/docs
-- Release: https://github.com/blendbyte/tindra/releases/tag/v1.1.3
+- Release: https://github.com/blendbyte/tindra/releases/tag/v1.6.0
 - License: Elastic License 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)
