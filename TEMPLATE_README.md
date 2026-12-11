@@ -2,7 +2,7 @@
 
 ## About Hosting Tindra
 
-Tindra is a self-hosted error tracking, performance monitoring, profiling, uptime monitoring, and cron monitoring platform with full Sentry SDK compatibility. This template deploys the stable release `1.1.3` as a single Go binary backed by PostgreSQL 18, with persistent volumes for the database and uploaded source maps.
+Tindra is a self-hosted error tracking, performance monitoring, profiling, uptime monitoring, and cron monitoring platform with full Sentry SDK compatibility. This template deploys the stable release `1.8.2` as a single Go binary backed by PostgreSQL 18, with persistent volumes for the database and uploaded source maps.
 
 ## Common Use Cases
 
@@ -17,7 +17,7 @@ Tindra is a self-hosted error tracking, performance monitoring, profiling, uptim
 
 ### Deployment Dependencies
 
-The template creates three Railway resources: the public `tindra` service, a PostgreSQL `18-alpine` service, and a one-shot `tindra-setup` service that creates the first administrator. Tindra owns a persistent volume at `/data` for source maps; Postgres owns a persistent data volume. There is no Redis, no queue, and no separate worker — all background jobs run inside the Tindra process.
+The template creates three Railway resources: the public `tindra` service, a PostgreSQL `18.6-alpine` service, and a one-shot `tindra-setup` service that creates the first administrator. Tindra owns a persistent volume at `/data` for source maps; Postgres owns a persistent data volume. There is no Redis, no queue, and no separate worker — all background jobs run inside the Tindra process.
 
 ### Implementation Details
 
